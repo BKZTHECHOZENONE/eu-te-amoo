@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terminal do Amor ❤</title>
+  <style>
+    body{
+      background:#0b0f14;
+      color:#e6edf3;
+      font-family:monospace;
+      margin:0;
+      padding:20px;
+      overflow:hidden;
+    }
+    #term{
+      background:#0d1117;
+      padding:20px;
+      border-radius:8px;
+      min-height:300px;
+      position:relative;
+      overflow:hidden;
+    }
+    .line{
+      margin:6px 0;
+      position:relative;
+      z-index:2;
+    }
+    input{
+      width:100%;
+      padding:10px;
+      margin-top:10px;
+      background:#0d1117;
+      border:1px solid #1f2937;
+      color:#e6edf3;
+      position:relative;
+      z-index:2;
+    }
+    button{
+      padding:6px 12px;
+      margin-top:10px;
+      border:none;
+      border-radius:6px;
+      background:#238636;
+      color:#fff;
+      cursor:pointer;
+      animation:pulse 1.5s infinite;
+    }
+    button:hover{
+      background:#2ea043;
+    }
+    .cat, .heart{
+      position:absolute;
+      pointer-events:none;
+    }
+    .cat{
+      width:40px;
+      height:40px;
+      animation:fall linear forwards;
+    }
+    .heart{
+      font-size:24px;
+      animation:rize linear forwards;
+      color:#ff4d6d;
+      text-shadow:0 0 8px #ff99aa;
+    }
+    @keyframes fall {
+      0%{top:-60px;opacity:1;transform:rotate(0deg);}
+      100%{top:100%;opacity:0;transform:rotate(360deg);}
+    }
+    @keyframes rize {
+      0%{bottom:-20px;opacity:1;transform:scale(0.8);}
+      100%{bottom:100%;opacity:0;transform:scale(1.5);}
+    }
+    @keyframes pulse {
+      0%,100% {transform:scale(1);}
+      50% {transform:scale(1.15);}
+    }
+    @keyframes glowText {
+      0%,100%{color:#ff4d6d;text-shadow:0 0 10px #ff99aa,0 0 20px #ff4d6d;}
+      50%{color:#fff;text-shadow:0 0 20px #ff4d6d,0 0 40px #ff99aa;}
+    }
+    .proposal{
+      font-size:18px;
+      animation:glowText 2s infinite;
+    }
+  </style>
+</head>
+<body>
+  <div id="term"></div>
+  <input id="cmd" placeholder="Digite seu comando e pressione Enter">
+
+  <audio id="bgm" autoplay loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const term = document.getElementById('term');
+    const input = document.getElementById('cmd');
+    const nome = 'Meu amor';
+    const pergunta = 'Meu amor, desde o instante em que nossos olhares se cruzaram, percebi que você seria a razão da minha felicidade. Desde o toque suave das suas mãos até o brilho dos seus olhos, tudo em você me completa. Quer transformar este amor em um laço eterno e caminhar ao meu lado, escrevendo juntos a mais bela história de amor?';
+
+    let stage = 0;
+
+    function line(txt){
+      term.innerHTML += '<div class="line">' + txt + '</div>';
+      term.scrollTop = term.scrollHeight;
+    }
+
+    function createCat(){
+      const cat = document.createElement('img');
+      cat.src = 'https://media.tenor.com/W-r2Q00wq2cAAAAM/cat-kitten.gif';
+      cat.className = 'cat';
+      cat.style.left = Math.random() * (window.innerWidth - 60) + 'px';
+      cat.style.animationDuration = (4 + Math.random() * 6) + 's';
+      cat.style.width = (30 + Math.random() * 50) + 'px';
+      cat.style.height = cat.style.width;
+      cat.style.top = '-60px';
+      cat.style.animationName = 'fall';
+      document.body.appendChild(cat);
+      setTimeout(()=>{cat.remove()},10000);
+    }
+
+    function createHeart(){
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.innerHTML = '❤';
+      heart.style.left = Math.random() * (window.innerWidth - 40) + 'px';
+      heart.style.bottom = '-20px';
+      heart.style.animationDuration = (3 + Math.random() * 4) + 's';
+      heart.style.fontSize = (20 + Math.random() * 30) + 'px';
+      heart.style.animationName = 'rize';
+      document.body.appendChild(heart);
+      setTimeout(()=>{heart.remove()},8000);
+    }
+
+    function start(){
+      stage = 1;
+      line('Bem-vindo, ' + nome + '!');
+      line('Antes de qualquer desafio, preciso abrir meu coração...');
+      line('Meu amor, você é a razão dos meus sorrisos e da minha felicidade. 💖');
+      line('Quero estar ao seu lado em cada instante e construir um futuro cheio de carinho, cumplicidade e paixão. 🌟');
+      line('Com você, cada momento se torna eterno e especial. ❤');
+      line('Agora, vamos aos desafios...');
+      line('Primeiro desafio: resolva o enigma: Qual é o número que, se você somar com ele mesmo e depois adicionar 2, resulta em 10?');
+    }
+
+    start();
+
+    input.addEventListener('keypress', e => {
+      if(e.key === 'Enter'){
+        const cmd = input.value.trim().toLowerCase();
+        input.value = '';
+
+        if(stage === 1){
+          if(cmd === '4'){
+            stage = 2;
+            line('Excelente! Segundo desafio: complete a frase: "Meu coração bate por ___".');
+            createCat();
+          } else {
+            line('Resposta incorreta. Tente novamente.');
+          }
+        } else if(stage === 2){
+          if(cmd === 'você' || cmd === 'voce'){
+            stage = 3;
+            line('Muito bem! Agora responda: Qual o nome de Gabriel para você?');
+            createCat();
+          } else {
+            line('Resposta incorreta. Tente novamente.');
+          }
+        } else if(stage === 3){
+          if(cmd === 'meu amor' || cmd === 'vida' || cmd === 'amor' || cmd === 'xerengodengo'){
+            stage = 4;
+            line('Perfeito! Agora me diga: De acordo com seu irmão, qual filme é ruim?');
+            createCat();
+          } else {
+            line('Resposta incorreta. Tente novamente.');
+          }
+        } else if(stage === 4){
+          if(cmd === 'como treinar seu dragão'){
+            stage = 5;
+            line('Agora para a última e mais importante pergunta... Quem é a Xubiruba de Gabriel?');
+            createCat();
+          } else {
+            line('Resposta incorreta. Tente novamente.');
+          }
+        } else if(stage === 5){
+          if(cmd === 'eu'){
+            stage = 6;
+            line('Maravilhoso! Último passo: digite "sim" para aceitar o meu pedido de amor eterno.');
+            createCat();
+          } else {
+            line('Resposta incorreta. Tente novamente.');
+          }
+        } else if(stage === 6){
+          if(cmd === 'sim'){
+            stage = 7;
+            line('<div class="proposal">' + pergunta + '</div> <button onclick="alert(\'Sim!❤\')">Sim ❤</button>');
+            for(let i=0;i<20;i++) createCat();
+            for(let i=0;i<40;i++) setTimeout(createHeart, i*200);
+            setInterval(createHeart, 300);
+          } else {
+            line('Digite "sim" se deseja continuar.');
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
